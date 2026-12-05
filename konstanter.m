@@ -30,7 +30,7 @@ L  = 1.100;             % Bakaxellängd: 1000 - 1200 mm -> [m]
 b1 = 0.150;             % Hjullagerposition: 100 - 200 mm -> [m]
 dh = 0.320;             % Hjuldiameter: 240 - 400 mm -> [m]
 bb = 0.080;             % Bromsskivornas position: < b1 [m]
-rb = 0.14 * dh;         % Bromsbackens radie: < 0.35 * dh [m]  (Väldigt viktigt, bestämmer tvärkraften vid bromsskivan, för stor rb gör att nominella effektivspänningen dominerar vid skivan och spänningskoncentration blir irrelevant)
+rb = 0.3 * dh;         % Bromsbackens radie: < 0.35 * dh [m]
 
 %% Dimensionsövergång och säkerhetsfaktorer
 rho1 = 0.002;           % Kälradie: 1 - 4 mm -> [m]
@@ -55,9 +55,9 @@ K_tb_a = 2.0; %OBS, gäller bara för rho1 = 0.002
 K_tT_a = 1.6; %OBS, gäller bara för rho1 = 0.002
 
 % Lastfall b
-K_tb_b = 1.974;  % Faktorn för böjmomentspänningen
+K_tb_b = 2.224;  % Faktorn för böjmomentspänningen
 
-K_tT_b = 1.574;   % Faktorn för vridskjuvspänningen
+K_tT_b = 1.772;   % Faktorn för vridskjuvspänningen
 
 % Lastfall c
 
@@ -76,6 +76,6 @@ K_tb_utm_a = 2.0;               % Spänningskoncentrationfaktorn m.a.p böjspän
 K_f_a = 1+q*(K_tb_utm_a-1);     % Anvisningsfaktor K_f
 
 % Lastfall b
-K_tb_utm_b = 2.028;             % Spänningskoncentrationfaktorn 
+K_tb_utm_b = 2.284;             % Spänningskoncentrationfaktorn 
 K_f_b = 1+q*(K_tb_utm_b-1);     % Anvisningsfaktorn
 
