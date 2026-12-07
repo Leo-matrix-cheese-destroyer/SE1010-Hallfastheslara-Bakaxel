@@ -43,7 +43,7 @@ Rz1 = Nb1;
 %% Tvärkraftsdiagram
 
 % y-led
-xPositions = linspace(0, L, L*1000);                                % Antal steg = L*1000 så att steglängd är 1 mm
+xPositions = linspace(0, L, round(L*1000)+1);                                % Antal steg = L*1000 så att steglängd är 1 mm
 shearForceY = -FB1 + -Fb1 *(xPositions>=bb) + Ry1 *(xPositions>=b1) + Ry1 *(xPositions>=L-b1) - Fb1 *(xPositions>=L-bb) - FB1 * (xPositions==L);
                           % ^^^^^^^^^^^^^ Gör att termen endast appliceras när villkoret uppfylls
 
@@ -68,8 +68,11 @@ legend("V_{y}", "V_{z}", 'V_{res}');
 
 %% Böjmomentsdiagram
 
-bendingmomentY = cumtrapz(xPositions, shearForceZ);                 % Använder kumulativa integralen av tvärkraftsdiagrammet
-bendingmomentZ = cumtrapz(xPositions, shearForceY);
+bendingmomentY = Nb1*xPositions - Rz1*max(0,xPositions-b1) - Rz1*max(0,xPositions-(L-b1));
+bendingmomentZ = -FB1*xPositions - Fb1*max(0,xPositions-bb) ...
+                + Ry1*max(0,xPositions-b1) + Ry1*max(0,xPositions-(L-b1)) ...
+                - Fb1*max(0,xPositions-(L-bb));
+                
 bendingTotal = hypot(bendingmomentY, bendingmomentZ);               % Resulterande böjmoment     
 
 nexttile; hold on;
@@ -90,7 +93,7 @@ xlabel('x [m]'); ylabel('T_x [Nm]');
 
 %% Nominella spänningar - Punkt II
 D_guess = 0.050;
-i_1 = round(b1*1000); i_2 = round((L-b1)*1000); i_3 = round(L*1000);    % Indexgränserna för olika sektioner
+i_1 = round(b1*1000)+1; i_2 = round((L-b1)*1000)+1; i_3 = round(L*1000)+1;    % Indexgränserna för olika sektioner
 xPos = [xPositions(1:i_1), xPositions(i_1:i_2), xPositions(i_2:i_3)];   % I punkterna b1 och L-b1 vill jag ha två värden fårn lilla och stora axeln
 
 % Böjspänning
