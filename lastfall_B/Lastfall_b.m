@@ -118,7 +118,7 @@ xlabel('x [m]'); ylabel('Spänning [Pa]'); legend('Böjspänning','Vridskjuvspä
 % Beräkna diameter för nominell effektivspänning m.a.p axelns ytteryta
 sigma_allowed = sigma_s / ns;                                       % Spänningsgränsen med säkerhetsfaktor mot plastisk deformation
  
-D_nom = (32/(pi*sigma_allowed)/0.6^3 * sqrt(bendingTotal(i_1+1).^2 + 3/4*torque(i_1+1).^2))^(1/3);  % Beräknar stordiametern
+D_nom = (32/(pi*sigma_allowed)/0.6^3 * sqrt(bendingTotal(i_1).^2 + 3/4*torque(i_1).^2))^(1/3);  % Beräknar stordiametern
 
 % Faktor nominell effektivspänning på lilla axeln (von Mises) (Första sektionen)                           
 S1 = 32/(pi*(D_nom*0.6)^3)* sqrt(bendingTotal(1:i_1).^2 + 3/4*torque(1:i_1).^2);       
@@ -139,12 +139,12 @@ plot(xPos, sigma_nom, 'g-');
 %% Effektivspänning - Beräkna diameter med spänningskoncentrationer - Punkt III o IV
 
 % Beräkna spänningskoncentrationsfaktor Ktb och KtT
-% d = (32/pi/sigma_allowed/0.6^3*sqrt((K_tb_b*bendingTotal(i_1+1))^2 + 3/4*(K_tT_b * torque(i_1+1))^2))^(1/3);
+% d = (32/pi/sigma_allowed/0.6^3*sqrt((K_tb_b*bendingTotal(i_1))^2 + 3/4*(K_tT_b * torque(i_1))^2))^(1/3);
 % disp(d*1000)
 % disp(d*1000*0.6)
 
 % Beräkna Diameter
-D_eff = (32/pi/sigma_allowed/0.6^3*sqrt((K_tb_b*bendingTotal(i_1+1))^2 + 3/4*(K_tT_b * torque(i_1+1))^2))^(1/3); % Omskrivning av lokal von Mises - Kollar vid lager
+D_eff = (32/pi/sigma_allowed/0.6^3*sqrt((K_tb_b*bendingTotal(i_1))^2 + 3/4*(K_tT_b * torque(i_1))^2))^(1/3); % Omskrivning av lokal von Mises - Kollar vid lager
 
 conc_stress = 32/pi/(0.6*D_eff)^3*sqrt((K_tb_b*bendingTotal(i_1))^2 + 3/4*(K_tT_b * torque(i_1))^2);
 
@@ -172,7 +172,7 @@ disp(D_eff*0.6)
 sigma_fatigue_allowed = sigma_u / nu;                       % Gräns för roterande böjmomentsspänning innan utmattning
 
 % Beräkna Anvisningsfaktorn Kf
-% d = (K_f_b*32/(sigma_fatigue_allowed*pi)*bendingTotal(i_1+1))^(1/3);
+% d = (K_f_b*32/(sigma_fatigue_allowed*pi)*bendingTotal(i_1))^(1/3);
 % disp(d/0.6*1000)
 % disp(d*1000)
 
@@ -181,7 +181,7 @@ d_fat_nom = max((32/(sigma_fatigue_allowed*pi)*bendingTotal(1:i_2)).^(1/3));
 D_fat_nom = d_fat_nom / 0.6;
 
 % Roterande böjningspänning med anvisningseffekt
-d_fat = (K_f_b*32/(sigma_fatigue_allowed*pi)*bendingTotal(i_1+1))^(1/3);
+d_fat = (K_f_b*32/(sigma_fatigue_allowed*pi)*bendingTotal(i_1))^(1/3);
 
 if d_fat < d_fat_nom                                        % Ifall koncentrerade spänningen < max(spänning_nom) kommer dom ha samma diameter
     d_fat = d_fat_nom; end
