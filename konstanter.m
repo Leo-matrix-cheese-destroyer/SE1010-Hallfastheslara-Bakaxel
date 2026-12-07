@@ -76,6 +76,6 @@ K_tb_utm_a = 2.0;               % Spänningskoncentrationfaktorn m.a.p böjspän
 K_f_a = 1+q*(K_tb_utm_a-1);     % Anvisningsfaktor K_f
 
 % Lastfall b
-K_tb_utm_b = 2.284;             % Spänningskoncentrationfaktorn 
+K_tb_utm_b = 2.199;             % Spänningskoncentrationfaktorn 
 K_f_b = 1+q*(K_tb_utm_b-1);     % Anvisningsfaktorn
 
