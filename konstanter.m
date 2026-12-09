@@ -49,10 +49,10 @@ tau_s = 160*10^6; %Maximala skjuvspänning innan plasticering får kolstål rad 
 %newton.
 
 % Lastfall a
-K_tb_a = 2.0; %OBS, gäller bara för rho1 = 0.002
+K_tb_a = 1.91; %OBS, gäller bara för rho1 = 0.002
 %Samma D/d och rho1/d som innan, men annat tabellvärde. 
 %Iterera om för varje newton till konvergerar
-K_tT_a = 1.6; %OBS, gäller bara för rho1 = 0.002
+K_tT_a = 1.56; %OBS, gäller bara för rho1 = 0.002
 
 % Lastfall b
 K_tb_b = 2.224;  % Faktorn för böjmomentspänningen
@@ -66,13 +66,13 @@ K_tT_b = 1.772;   % Faktorn för vridskjuvspänningen
 %För beräkning av diameter m.a.p utmattning
 
 % Materialparametrar
-sigma_u = 140*10^6; %Från rad 4 tabell 33.1
+sigma_u = 190*10^6; %Från rad 4 tabell 33.1
 R_m = 470*10^6; %Taget från tabell 33.1, rad 4, Brottgräns
 A_neuber = 0.21*10^-3; %Taget från figur 25.8 mha brottgränsen
 q = 1/(1 + sqrt(A_neuber/rho1)); %Kälkänslighetsfaktor q
 
 % Lastfall a
-K_tb_utm_a = 2.0;               % Spänningskoncentrationfaktorn m.a.p böjspänning för anvisningsfaktorn
+K_tb_utm_a = 1.89;               % Spänningskoncentrationfaktorn m.a.p böjspänning för anvisningsfaktorn
 K_f_a = 1+q*(K_tb_utm_a-1);     % Anvisningsfaktor K_f
 
 % Lastfall b
