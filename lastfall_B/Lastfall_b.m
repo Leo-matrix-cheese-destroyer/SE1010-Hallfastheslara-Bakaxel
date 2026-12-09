@@ -164,9 +164,9 @@ xlabel('x [m]'); ylabel('\sigma_{eff} [Pa]');
 legend('\sigma_{eff,nom}', '\sigma_{eff}', '\sigma_{tillåten}');
 
 fprintf("Stordiameter koncentrationsfaktor\n")
-disp(D_eff)
+disp(D_eff*1000)
 fprintf("Lilldiameter koncentrationsfaktor\n")
-disp(D_eff*0.6)
+disp(D_eff*0.6*1000)
 
 %% Utmattningsanalys - Roterande Böjning - Punkt V
 sigma_fatigue_allowed = sigma_u / nu;                       % Gräns för roterande böjmomentsspänning innan utmattning
@@ -210,6 +210,6 @@ xlabel('x [m]'); ylabel('\sigma_a [Pa]');
 legend('\sigma_a_{,nom}', '\sigma_a', '\sigma_{tillåten}');
 
 fprintf("Stordiameter utmattning\n")
-disp(D_fat)
+disp(D_fat*1000)
 fprintf("Lilldiameter utmattning\n")
-disp(D_fat*0.6)
+disp(D_fat*0.6*1000)
